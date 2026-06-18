@@ -9,6 +9,7 @@ personal neovim configuration built with [lazy.nvim](https://github.com/folke/la
 - `fzf` for `fzf-lua`
 - `rg` recommended for grep pickers
 - `fd` recommended for faster file pickers
+- `chezmoi` for `chezmoi.nvim` commands and pickers
 - `lazygit` for `<leader>gl`
 - `stylua` and `oxfmt` for `just fmt`
 - `prettierd` for JS/TS fallback formatting and Svelte/Astro formatting

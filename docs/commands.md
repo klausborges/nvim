@@ -36,6 +36,18 @@
 | `ctrl-f` | Preview page down             |
 | `ctrl-b` | Preview page up               |
 
+## chezmoi.nvim
+
+| Command                         | What it does                            |
+| ------------------------------- | --------------------------------------- |
+| `:ChezmoiList`                  | List chezmoi-managed files              |
+| `:ChezmoiList --include=files`  | List managed files with custom args     |
+| `:ChezmoiEdit ~/.zshrc`         | Open the chezmoi source for a target    |
+| `:ChezmoiEdit ~/.zshrc --watch` | Open a target and apply changes on save |
+
+> `chezmoi.nvim` is also wired into `fzf-lua`: use `<leader>fz` for all
+> managed files and `<leader>fc` for files under this Neovim config path.
+
 ## oil.nvim
 
 | Command        | What it does                         |

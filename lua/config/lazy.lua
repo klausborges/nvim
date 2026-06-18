@@ -1,9 +1,7 @@
 local interactive = #vim.api.nvim_list_uis() > 0
 
 require("lazy").setup({
-  spec = {
-    { import = "plugins" },
-  },
+  spec = require("plugins"),
   defaults = {
     lazy = true,
   },

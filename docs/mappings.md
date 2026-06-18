@@ -6,12 +6,14 @@ Leader: `<Space>`
 
 ## Find (`<leader>f`)
 
-| Key               | Action       |
-| ----------------- | ------------ |
-| `<leader><space>` | Find files   |
-| `<leader>ff`      | Find files   |
-| `<leader>fr`      | Recent files |
-| `<leader>fb`      | Buffers      |
+| Key               | Action               |
+| ----------------- | -------------------- |
+| `<leader><space>` | Find files           |
+| `<leader>ff`      | Find files           |
+| `<leader>fr`      | Recent files         |
+| `<leader>fb`      | Buffers              |
+| `<leader>fz`      | Chezmoi files        |
+| `<leader>fc`      | Chezmoi config files |
 
 ## Search (`<leader>s`)
 
