@@ -13,6 +13,9 @@ personal neovim configuration built with [lazy.nvim](https://github.com/folke/la
 - `lazygit` for `<leader>gl`
 - `stylua` and `oxfmt` for `just fmt`
 - `prettierd` for JS/TS fallback formatting and Svelte/Astro formatting
+- `lua-language-server` for Lua LSP
+- optional: `@astrojs/language-server` plus `typescript` for Astro LSP
+- optional: `svelte-language-server` for Svelte LSP
 - optional: `ImageMagick` plus a compatible terminal (`kitty`, `ghostty`, `wezterm`, or tmux passthrough) for `snacks.image`
 
 ## layout

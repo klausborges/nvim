@@ -5,7 +5,6 @@ return {
   { import = "plugins.chezmoi" },
   { import = "plugins.which-key" },
   { import = "plugins.oil" },
-  { import = "plugins.mason" },
   { import = "plugins.conform" },
   { import = "plugins.lint" },
   { import = "plugins.lazydev" },

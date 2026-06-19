@@ -67,8 +67,8 @@
 | `:lua vim.lsp.stop_client(vim.lsp.get_clients())` | Stop all LSP clients             |
 
 > Configured servers: `rust_analyzer`, `tsgo`, `lua_ls`, `astro`, `svelte`, `biome`, `oxlint`, `oxfmt`.
-> Missing binaries silently fail -- no errors.
-> `lua_ls`, `astro`, and `svelte` are auto-installed via Mason. `biome`, `oxlint`, `oxfmt`, and `tsgo` resolve `node_modules/.bin` first and fall back to the system `PATH`; `rust_analyzer` comes from the system or rustup.
+> Missing binaries are skipped -- no errors.
+> Install LSP/tool binaries with your system or project package manager. `astro`, `svelte`, `biome`, `oxlint`, `oxfmt`, and `tsgo` resolve `node_modules/.bin` first and fall back to the system `PATH`; `rust_analyzer` comes from the system or rustup.
 
 ## Formatting / Linting
 
@@ -79,20 +79,6 @@
 > Format on save is enabled. Falls back to LSP if no formatter configured.
 > Add formatters in `lua/plugins/conform.lua` (`formatters_by_ft`).
 > Add linters in `lua/plugins/lint.lua` (`linters_by_ft`).
-
-## Mason (tool installer)
-
-| Command                 | What it does                                  |
-| ----------------------- | --------------------------------------------- |
-| `:Mason`                | Open Mason UI                                 |
-| `:MasonInstall <pkg>`   | Install a package                             |
-| `:MasonUninstall <pkg>` | Uninstall a package                           |
-| `:MasonUpdate`          | Update Mason registry                         |
-| `:MasonToolsInstall`    | Install missing tools from `ensure_installed` |
-| `:MasonToolsUpdate`     | Install missing tools and update listed tools |
-
-> mason-tool-installer auto-installs packages in `ensure_installed` on startup.
-> Add tools using **Mason package names** (e.g. `lua-language-server`, not `lua_ls`).
 
 ## which-key
 

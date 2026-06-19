@@ -1,5 +1,5 @@
 -- Enable all configured servers (lsp/*.lua).
--- Missing binaries silently fail on attach -- no errors.
+-- Missing binaries are skipped on attach -- no errors.
 vim.lsp.enable({
   "rust_analyzer",
   "tsgo",

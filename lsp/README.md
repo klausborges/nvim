@@ -1,7 +1,7 @@
 # LSP Server Configuration
 
 Each `lsp/*.lua` file is auto-discovered by Neovim 0.11+ via `vim.lsp.enable()`.
-Servers are enabled in `lua/config/lsp.lua`. Missing binaries silently fail.
+Servers are enabled in `lua/config/lsp.lua`. Missing binaries are skipped.
 
 ## Server inventory
 
@@ -9,12 +9,25 @@ Servers are enabled in `lua/config/lsp.lua`. Missing binaries silently fail.
 | --------------- | --------------------- | ---------------- | ----------------------------------------------------------------------------- |
 | `rust_analyzer` | `rust-analyzer`       | rustup           | Rust                                                                          |
 | `tsgo`          | `tsgo`                | project / system | JS/TS                                                                         |
-| `lua_ls`        | `lua-language-server` | Mason            | Lua                                                                           |
-| `astro`         | `astro-ls`            | Mason            | Astro                                                                         |
-| `svelte`        | `svelteserver`        | Mason            | Svelte                                                                        |
+| `lua_ls`        | `lua-language-server` | brew / system    | Lua                                                                           |
+| `astro`         | `astro-ls`            | project / system | Astro                                                                         |
+| `svelte`        | `svelteserver`        | project / system | Svelte                                                                        |
 | `biome`         | `biome`               | project / system | JS/TS/JSON/JSONC/CSS/GraphQL/Svelte/Astro/Vue                                 |
 | `oxlint`        | `oxlint`              | project / system | JS/TS/Svelte/Astro                                                            |
 | `oxfmt`         | `oxfmt`               | project / system | JS/TS/JSON/JSONC/YAML/HTML/CSS/SCSS/LESS/Markdown/GraphQL/TOML/Vue/Handlebars |
+
+## Tool installation
+
+This config does not install LSP servers. Install them with the system or
+project package manager and keep project-local binaries in `node_modules/.bin`
+when possible.
+
+| Removed Mason package     | Binary                | Preferred install                                              |
+| ------------------------- | --------------------- | -------------------------------------------------------------- |
+| `lua-language-server`     | `lua-language-server` | Homebrew formula `lua-language-server`                         |
+| `astro-language-server`   | `astro-ls`            | Project devDependency or mise `npm:@astrojs/language-server`   |
+| `typescript`              | TypeScript SDK        | Project devDependency or mise `npm:typescript`; needed by Astro |
+| `svelte-language-server`  | `svelteserver`        | Project devDependency or mise `npm:svelte-language-server`     |
 
 ## Priority logic
 
