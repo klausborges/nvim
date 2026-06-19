@@ -12,7 +12,6 @@ return {
   { import = "plugins.trouble" },
   { import = "plugins.ts-comments" },
   { import = "plugins.noice" },
-  { import = "plugins.persistence" },
   { import = "plugins.todo-comments" },
   { import = "plugins.blink" },
   { import = "plugins.lualine" },
