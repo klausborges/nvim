@@ -1,0 +1,126 @@
+{
+  "review handoff": {
+    "prefix": "review-handoff",
+    "body": [
+      "use write-handoff skill to write handoff for external reviewers",
+      "- handoff should be CONCISE and copy pastable, not written as a file",
+      "- reviewer should do their own review using review-work skill",
+      "- reviewer should also launch subagents, balanced and adversarial",
+      "  - reviewer should verify their subagents' claims and consolidate with their own",
+      "  - reviewer may consider additional multi-aspect subagent reviews (e.g. security, test quality/coverage, architecture)",
+      "- reviewer should use gh_grep and exa for verification, especially library/tools and also good code patterns/examples",
+      "- reviewer should read important docs related to the repository which you'll include as part of the read first list",
+      "- reviewer should ONLY flag claims as invalid with proper evidence AND reasoning",
+      "",
+      "scope:"
+    ],
+    "description": "Workflow review handoff prompt"
+  },
+  "review consolidation": {
+    "prefix": "review-consolidation",
+    "body": [
+      "reviews are in. I need you to verify their claims thoroughly using review-work skill.",
+      "- only reject invalid claims if you have proper evidence AND reasoning for it.",
+      "- avoid deferring valid claims as those tend to pile up, unless it's out of scope.",
+      "  - if an optional claim is out of scope but does fit in a future phase/plan, suggest including it in the phase/plan.",
+      "  - if an optional claim is out of scope and there's no future phase/plan, it should be considered as a watch point",
+      "    to be revised before closeout of the current plan so at least it is considered.",
+      "- use gh_grep and exa as needed, as well as the docs related to this repository as house rules.",
+      "- consolidate the valid findings, and include suggestions for what to do on each finding ALSO with reasoning and source."
+    ],
+    "description": "Workflow review consolidation prompt"
+  },
+  "patchlist handoff": {
+    "prefix": "patchlist-handoff",
+    "body": [
+      "use write-handoff skill to write implementation/patch handoff",
+      "- include the reasoning and evidence on each finding",
+      "- include the solution and the reasoning why you recommend it",
+      "- include suggested test and reasoning for fixes",
+      "  - tests should cover useful surface and/or prevent regression",
+      "- directions should consider the project as being greenfield",
+      "  - unless explicited, do not actively consider backwards-compatibility or \"legacy\""
+    ],
+    "description": "Workflow patchlist handoff prompt"
+  },
+  "patch re-review": {
+    "prefix": "patch-rereview",
+    "body": [
+      "agent has finished addressing the patch list.",
+      "- rescan the files, resyncing the branch / PR checkout if you're reviewing remote work",
+      "- use gh_grep and exa as needed, as well as the docs related to this repository as house rules.",
+      "",
+      "agent sign-off message:"
+    ],
+    "description": "Workflow patch re-review prompt"
+  },
+  "implementation handoff": {
+    "prefix": "implementation-handoff",
+    "body": [
+      "use write-handoff skill to write implementation handoff for a fresh-context agent",
+      "- include current branch / PR state and sync instructions",
+      "- include the exact phase/subphase to implement and the scope boundaries",
+      "- include read first docs/files and important house rules",
+      "- agent should use implement-plan skill",
+      "- agent should use exa and gh_grep as needed",
+      "- agent should ask at the start only for genuine blockers or ambiguity the repo/docs can't answer",
+      "- otherwise proceed AFK until the requested stopping point",
+      "- include expected tests / verification and bookkeeping",
+      "",
+      "scope:"
+    ],
+    "description": "Workflow implementation handoff prompt"
+  },
+  "plan review": {
+    "prefix": "plan-review",
+    "body": [
+      "use review-work skill to review this plan before implementation",
+      "- focus on whether the plan is implementable AFK",
+      "- check acceptance criteria, scope boundaries, and out-of-scope items",
+      "- check missing research / first-party docs / tool assumptions",
+      "- check test strategy, regression coverage, and verification commands",
+      "- check bookkeeping, doc delta, draft docs, owner-only or HITL checkpoints",
+      "- use gh_grep and exa as needed, as well as docs related to this repository as house rules",
+      "- return findings with evidence, reasoning, and suggested fixes",
+      "",
+      "plan:"
+    ],
+    "description": "Workflow plan review prompt"
+  },
+  "phase closeout": {
+    "prefix": "phase-closeout",
+    "body": [
+      "I need a phase closeout verdict.",
+      "- use review-work skill if needed",
+      "- verify accepted findings are patched and invalid claims were rejected with evidence and reasoning",
+      "- verify targeted tests / full checks are green or failures are explained",
+      "- verify plan tasks, acceptance criteria, progress notes, phase checklist, and doc delta are current",
+      "- verify docs drafts are promoted or explicitly left pending",
+      "- verify PR/branch state and whether owner-only or HITL steps remain",
+      "- tell me whether we should merge, do narrow re-review, do full external review, or continue to the next phase",
+      "- include reasoning for the verdict"
+    ],
+    "description": "Workflow phase closeout prompt"
+  },
+  "implementation loop": {
+    "prefix": "implementation-loop",
+    "body": [
+      "for each phase in current scope:",
+      "1. use implement-plan skill, use exa and gh_grep as needed, and don't forget about bookkeeping",
+      "2. after implementation, use review-work skill for adversarial/balanced reviews with gpt 5.5 high subagents, verify their",
+      "claims and patch",
+      "3. after the first review, use improve-architecture skill paired with some research to improve the code",
+      "4. after the architecture pass, use review-work skill for adversarial/balanced reviews with gpt 5.5 high subagents, verify",
+      "their claims and patch",
+      "5. do the final round of bookkeeping, taking notes on what was improved so you can summarize later",
+      "",
+      "remember, this 5-step process should be done for EACH phase in scope.",
+      "",
+      "after all is done, you'll summarize what was done, what was fixed from reviews, and what was improved from the architecture",
+      "pass.",
+      "",
+      "tell me which phases you'll be doing and ack before starting"
+    ],
+    "description": "Workflow implementation loop prompt"
+  }
+}

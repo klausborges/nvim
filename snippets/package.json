@@ -1,0 +1,11 @@
+{
+  "name": "nvim-ai-workflow-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "all",
+        "path": "./workflow.json"
+      }
+    ]
+  }
+}
