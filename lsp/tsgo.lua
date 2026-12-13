@@ -28,9 +28,9 @@ return {
   cmd = function(dispatchers, config)
     local cmd = resolve_cmd(config.root_dir)
     if not cmd then
-      return nil
+      error("tsgo: no TypeScript language server executable found for " .. tostring(config.root_dir))
     end
-    return vim.lsp.rpc.start(cmd, dispatchers)
+    return vim.lsp.rpc.start(cmd, dispatchers, { cwd = config.root_dir })
   end,
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   root_markers = { "tsconfig.json", "jsconfig.json", "package.json" },
