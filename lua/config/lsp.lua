@@ -3,6 +3,9 @@
 vim.lsp.enable({
   "rust_analyzer",
   "tsgo",
+  "gleam",
+  "roc",
+  "clojure_lsp",
   "lua_ls",
   "astro",
   "biome",

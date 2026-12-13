@@ -8,7 +8,9 @@ return {
     opts = {
       ensure_installed = {
         "bash",
+        "clojure",
         "css",
+        "gleam",
         "graphql",
         "html",
         "javascript",
@@ -17,6 +19,7 @@ return {
         "markdown",
         "markdown_inline",
         "regex",
+        "roc",
         "rust",
         "starlark",
         "svelte",
@@ -71,7 +74,11 @@ return {
             pcall(vim.treesitter.start, event.buf)
           end
 
-          if opts.indent.enable and not vim.list_contains(opts.indent.disable or {}, lang) and has_query(lang, "indents") then
+          if
+            opts.indent.enable
+            and not vim.list_contains(opts.indent.disable or {}, lang)
+            and has_query(lang, "indents")
+          then
             vim.bo[event.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           end
         end,
